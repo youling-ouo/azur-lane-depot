@@ -172,6 +172,7 @@
       max-height: min(46vh, 340px);
       overflow-y: auto;
       overscroll-behavior: contain;
+      scrollbar-width: thin;
     }
   </style>
 </head>
@@ -316,8 +317,8 @@
             </button>
           </div>
 
-          <!-- Row C: Category Tabs (scrollable horizontally) -->
-          <div id="categoryTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+          <!-- Row C: Category Tabs (auto-wraps cleanly with viewport width) -->
+          <div id="categoryTabs" class="flex flex-wrap items-center gap-1.5 pt-0.5"></div>
         </div>
       </section>
 
