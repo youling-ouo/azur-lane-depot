@@ -106,9 +106,9 @@
 
     .acq-pill {
       display: inline-block;
-      padding: 1px 6px;
+      padding: 0.1rem 0.45rem;
       border-radius: 4px;
-      font-size: 11px;
+      font-size: 0.75rem;
       font-weight: 600;
       border: 1px solid var(--border);
       background: var(--secondary);
@@ -128,7 +128,7 @@
       position: sticky;
       top: var(--toolbar-h, 0px);
       z-index: 20;
-      height: 40px;
+      height: 2.75rem;
       background: var(--card);
       border-bottom: 1px solid var(--border);
       border-top-left-radius: 11px;
@@ -141,7 +141,7 @@
     }
     .cat-table thead th {
       position: sticky;
-      top: calc(var(--toolbar-h, 0px) + 40px);
+      top: calc(var(--toolbar-h, 0px) + 2.75rem);
       z-index: 19;
       background: var(--secondary);
       border-bottom: 1px solid var(--border);
@@ -169,7 +169,7 @@
       z-index: 30;
     }
     #filterDrawer {
-      max-height: min(46vh, 340px);
+      max-height: min(52vh, 26rem);
       overflow-y: auto;
       overscroll-behavior: auto;
       scrollbar-width: thin;
@@ -193,6 +193,12 @@
         </nav>
 
         <div class="flex items-center gap-1.5 text-xs flex-wrap">
+          <div id="fontSizeGroup" class="inline-flex items-center rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5" title="調整頁面字體大小">
+            <span class="px-1.5 text-[var(--muted-foreground)] select-none">字體</span>
+            <button data-fs="16" class="px-2 py-1 rounded-md font-medium cursor-pointer transition">標準</button>
+            <button data-fs="18" class="px-2 py-1 rounded-md font-medium cursor-pointer transition">大</button>
+            <button data-fs="20" class="px-2 py-1 rounded-md font-medium cursor-pointer transition">特大</button>
+          </div>
           <button id="themeToggleBtn" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] hover:opacity-85 text-[var(--foreground)] font-medium transition cursor-pointer" title="切換深色／淺色模式">
             🌙 深色模式
           </button>
@@ -277,8 +283,8 @@
           <div class="flex items-center gap-1.5 flex-wrap text-xs">
             <button id="toggleDrawerBtn" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--foreground)] font-medium hover:opacity-85 transition cursor-pointer flex items-center gap-1">
               <span>🎛️ 篩選</span>
-              <span id="activeFilterBadge" class="hidden px-1.5 py-0.2 rounded-full text-[11px] bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">0</span>
-              <span id="drawerArrow" class="text-[10px] opacity-75">▲</span>
+              <span id="activeFilterBadge" class="hidden px-1.5 py-0.2 rounded-full text-xs bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">0</span>
+              <span id="drawerArrow" class="text-xs opacity-75">▲</span>
             </button>
 
             <button id="pinToolbarBtn" class="px-2 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--secondary)] transition cursor-pointer" title="切換是否釘選篩選列於畫面頂部">
@@ -660,8 +666,8 @@
       return `
         <div class="space-y-1">
           <div class="flex flex-wrap gap-1">${pills}</div>
-          <div class="text-[11px] text-[var(--muted-foreground)] leading-snug">${escapeHtml(it.acqText)}</div>
-          <div class="flex items-center gap-2 pt-0.5 text-[11px]">
+          <div class="text-xs text-[var(--muted-foreground)] leading-snug break-words">${escapeHtml(it.acqText)}</div>
+          <div class="flex items-center gap-2 pt-0.5 text-xs">
             <a href="${escapeHtml(it.bwikiUrl)}" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline font-medium">BWiki ↗</a>
             ${jpLink}
           </div>
@@ -716,17 +722,17 @@
                       </div>
                       <div class="min-w-0">
                         <div class="flex items-center gap-1 flex-wrap mb-0.5">
-                          <span class="text-[11px] px-1.5 py-0.2 rounded font-semibold rarity-badge-${it.rarityKey}">${it.rarityKey}</span>
-                          <span class="text-[11px] px-1.5 py-0.2 rounded font-medium tier-${it.tier}">${TIER_LABEL[it.tier]}</span>
-                          <span class="text-[11px] font-semibold text-[var(--primary)]">${escapeHtml(it.keepQty)}</span>
+                          <span class="text-xs px-1.5 py-0.2 rounded font-semibold rarity-badge-${it.rarityKey}">${it.rarityKey}</span>
+                          <span class="text-xs px-1.5 py-0.2 rounded font-medium tier-${it.tier}">${TIER_LABEL[it.tier]}</span>
+                          <span class="text-xs font-semibold text-[var(--primary)]">${escapeHtml(it.keepQty)}</span>
                         </div>
-                        <div class="text-xs font-semibold leading-snug" title="${escapeHtml(it.nameTW)}">${escapeHtml(it.nameTW)}</div>
-                        <div class="text-[11px] text-[var(--muted-foreground)] leading-snug mt-0.5"><span class="opacity-70">JP:</span> ${escapeHtml(it.nameJP)}</div>
+                        <div class="text-sm font-semibold leading-snug break-words" title="${escapeHtml(it.nameTW)}">${escapeHtml(it.nameTW)}</div>
+                        <div class="text-xs text-[var(--muted-foreground)] leading-snug mt-0.5 break-words"><span class="opacity-70">JP:</span> ${escapeHtml(it.nameJP)}</div>
                       </div>
                     </div>
                     <div class="text-xs text-[var(--muted-foreground)] leading-snug space-y-1 border-t border-[var(--border)] pt-1.5">
-                      <div class="text-[11px]"><strong class="text-[var(--foreground)]/90">${escapeHtml(it.nickname)}</strong> · ${escapeHtml(it.faction)} (${escapeHtml(it.factionJP)})</div>
-                      <div class="text-[11px]">${escapeHtml(it.reason)}</div>
+                      <div class="text-xs break-words"><strong class="text-[var(--foreground)]/90">${escapeHtml(it.nickname)}</strong> · ${escapeHtml(it.faction)} (${escapeHtml(it.factionJP)})</div>
+                      <div class="text-xs break-words">${escapeHtml(it.reason)}</div>
                       <div class="pt-1">${renderAcqBlock(it)}</div>
                     </div>
                   </div>`;
@@ -749,13 +755,13 @@
           <table class="cat-table text-left">
             <thead>
               <tr class="text-xs text-[var(--muted-foreground)]">
-                <th class="py-2 pl-3 pr-2 w-14 font-semibold">圖示</th>
+                <th class="py-2 pl-3 pr-2 w-14 font-semibold whitespace-nowrap">圖示</th>
                 <th class="py-2 px-2 font-semibold">裝備名稱（繁／日）與陣營</th>
-                <th class="py-2 px-2 w-24 hidden sm:table-cell whitespace-nowrap font-semibold">稀有度／層級</th>
-                <th class="py-2 px-2 w-20 whitespace-nowrap font-semibold">保留數</th>
-                <th class="py-2 px-2 w-44 hidden md:table-cell font-semibold">取得方式</th>
+                <th class="py-2 px-2 min-w-[6.5rem] hidden sm:table-cell whitespace-nowrap font-semibold">稀有度／層級</th>
+                <th class="py-2 px-2 min-w-[5.25rem] whitespace-nowrap font-semibold">保留數</th>
+                <th class="py-2 px-2 w-52 hidden md:table-cell font-semibold">取得方式</th>
                 <th class="py-2 px-2 hidden lg:table-cell font-semibold">保留理由與用途</th>
-                <th class="py-2 pl-2 pr-3 w-12 text-center whitespace-nowrap font-semibold">清點</th>
+                <th class="py-2 pl-2 pr-3 w-14 text-center whitespace-nowrap font-semibold">清點</th>
               </tr>
             </thead>
             <tbody class="text-xs">
@@ -768,10 +774,10 @@
                         <img src="${ICONS[it.id]}" alt="${escapeHtml(it.nameTW)}" class="w-full h-full object-cover rounded-md block" loading="lazy" />
                       </div>
                     </td>
-                    <td class="py-2.5 px-2 align-top">
+                    <td class="py-2.5 px-2 align-top min-w-0">
                       <div class="font-semibold text-sm leading-snug text-[var(--foreground)] break-words">${escapeHtml(it.nameTW)}</div>
                       <div class="text-xs text-[var(--muted-foreground)] mt-0.5 break-words">
-                        <span class="inline-block px-1 py-0 rounded text-[10px] font-semibold border border-[var(--border)] bg-[var(--secondary)] mr-1">JP</span>${escapeHtml(it.nameJP)}
+                        <span class="inline-block px-1 py-0 rounded text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] mr-1">JP</span>${escapeHtml(it.nameJP)}
                       </div>
                       <div class="text-xs text-[var(--muted-foreground)] mt-1 flex items-center gap-1.5 flex-wrap">
                         <span class="font-medium text-[var(--foreground)]/85">${escapeHtml(it.nickname)}</span>
@@ -780,8 +786,8 @@
                       </div>
                       <!-- Mobile inline rarity/tier -->
                       <div class="flex sm:hidden items-center gap-1 flex-wrap mt-1.5">
-                        <span class="px-1.5 py-0.5 rounded text-[11px] font-semibold rarity-badge-${it.rarityKey}">${escapeHtml(it.rarity)} (${it.rarityKey})</span>
-                        <span class="px-1.5 py-0.5 rounded text-[11px] font-medium tier-${it.tier}">${TIER_LABEL[it.tier]}</span>
+                        <span class="px-1.5 py-0.5 rounded text-xs font-semibold rarity-badge-${it.rarityKey}">${escapeHtml(it.rarity)} (${it.rarityKey})</span>
+                        <span class="px-1.5 py-0.5 rounded text-xs font-medium tier-${it.tier}">${TIER_LABEL[it.tier]}</span>
                       </div>
                       <!-- Tablet/mobile inline reason -->
                       <div class="lg:hidden text-[var(--muted-foreground)] mt-1.5 leading-relaxed">${escapeHtml(it.reason)}</div>
@@ -826,7 +832,7 @@
                     <span class="acq-pill">${escapeHtml(ref.tag)}</span>
                   </div>
                   <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(ref.desc)}</p>
-                  <div class="text-[11px] font-mono text-[var(--muted-foreground)]/80 break-all">${escapeHtml(ref.url)}</div>
+                  <div class="text-xs font-mono text-[var(--muted-foreground)]/80 break-all">${escapeHtml(ref.url)}</div>
                 </div>
                 <a href="${escapeHtml(ref.url)}" target="_blank" rel="noopener noreferrer" class="shrink-0 self-start px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-medium text-[var(--foreground)] transition">
                   開啟網站 ↗
@@ -1022,6 +1028,32 @@
         themeToggleBtn.textContent = isCurrentlyDark() ? '☀️ 淺色模式' : '🌙 深色模式';
       }
     });
+
+    // Font-size switcher (persisted in localStorage, scales all rem-based typography cleanly)
+    const FONT_KEY = 'blhx_font_v1';
+    const fontSizeGroup = document.getElementById('fontSizeGroup');
+    function applyFontSize(px) {
+      const size = ['16', '18', '20'].includes(String(px)) ? String(px) : '16';
+      document.documentElement.style.fontSize = size + 'px';
+      fontSizeGroup.querySelectorAll('button[data-fs]').forEach(btn => {
+        const active = btn.dataset.fs === size;
+        btn.className = active
+          ? 'px-2 py-1 rounded-md font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer transition'
+          : 'px-2 py-1 rounded-md font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer transition';
+      });
+      requestAnimationFrame(syncToolbarOffset);
+    }
+    fontSizeGroup.addEventListener('click', e => {
+      const btn = e.target.closest('button[data-fs]');
+      if (!btn) return;
+      applyFontSize(btn.dataset.fs);
+      try { localStorage.setItem(FONT_KEY, btn.dataset.fs); } catch (_) {}
+    });
+    (function initFontSize() {
+      let saved = '16';
+      try { saved = localStorage.getItem(FONT_KEY) || '16'; } catch (_) {}
+      applyFontSize(saved);
+    })();
 
     initTheme();
     renderRefsPage();
